@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100b1c"><title>DreamTalk</title><link rel="manifest" href="manifest.json">
+<style>
+:root{color-scheme:dark;--bg:#100b1c;--panel:#211632;--violet:#a879ff;--muted:#c0b3d1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#422365,transparent 42%),var(--bg);color:#fff;font:16px system-ui;min-height:100vh}
+header{padding:20px;display:flex;justify-content:space-between;border-bottom:1px solid #ffffff18}.brand{font-size:24px;font-weight:800}.brand span{color:var(--violet)}.tag{font-size:11px;color:#e5d7ff;border:1px solid #a879ff66;border-radius:20px;padding:7px}
+main{max-width:760px;margin:auto;padding:20px 16px 90px}h1{font-size:27px;margin:12px 0 5px}p{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.person{background:linear-gradient(145deg,#2c1d42,#191224);border:1px solid #ffffff18;border-radius:18px;padding:16px;text-align:left;color:white;min-height:130px}.avatar{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#9b63ff,#e18bff);display:grid;place-items:center;font-size:23px;margin-bottom:10px}.person b{display:block}.person small{color:var(--muted)}
+#chat{display:none;background:#171022;border:1px solid #ffffff20;border-radius:20px;overflow:hidden}.chathead{background:#281b3a;padding:14px;display:flex;justify-content:space-between}.chathead button{background:none;color:white;border:0;font-size:20px}.messages{height:48vh;min-height:260px;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}.msg{max-width:85%;padding:11px 14px;border-radius:16px;white-space:pre-wrap}.bot{background:#302343;align-self:flex-start}.user{background:#7546b9;align-self:flex-end}.composer{display:flex;gap:8px;padding:12px;border-top:1px solid #ffffff18}.composer input{flex:1;min-width:0;background:#241936;border:1px solid #ffffff25;border-radius:14px;padding:13px;color:white;font:inherit}.composer button{background:linear-gradient(135deg,#8755dc,#bd78e9);border:0;border-radius:14px;color:white;font-weight:700;padding:0 16px}.note{font-size:12px;line-height:1.5;margin-top:20px}.bottom{position:fixed;bottom:0;left:0;right:0;text-align:center;padding:12px;background:#100b1cf2;border-top:1px solid #ffffff18;color:#b9adc9;font-size:12px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style></head><body>
+<header><div class="brand">Dream<span>Talk</span></div><div class="tag">TU ESPACIO SEGURO</div></header>
+<main><section id="home"><h1>¿De qué te apetece hablar?</h1><p>Elige un compañero y empieza una conversación.</p><div class="grid">
+<button class="person" data-name="Alex"><div class="avatar">🌙</div><b>Alex</b><small>Amable y cercano</small></button>
+<button class="person" data-name="Luna"><div class="avatar">✨</div><b>Luna</b><small>Creativa y soñadora</small></button>
+<button class="person" data-name="Leo"><div class="avatar">⚡</div><b>Leo</b><small>Divertido y espontáneo</small></button>
+<button class="person" data-name="Sofía"><div class="avatar">🌸</div><b>Sofía</b><small>Tranquila y comprensiva</small></button>
+<button class="person" data-name="Nico"><div class="avatar">🪐</div><b>Nico</b><small>Curioso e ingenioso</small></button>
+<button class="person" data-name="Vera"><div class="avatar">💜</div><b>Vera</b><small>Directa y positiva</small></button>
+</div></section>
+<section id="chat"><div class="chathead"><div><b id="who">Alex</b><div style="font-size:12px;color:#cbb9e7">Conversación</div></div><button id="back">✕</button></div><div class="messages" id="messages"><div class="msg bot">¡Hola! 💜 Soy una demo de DreamTalk. Podemos probar la pantalla de chat; la IA real todavía no está conectada.</div></div><form class="composer" id="form"><input id="entry" placeholder="Escribe un mensaje..." autocomplete="off"><button>Enviar</button></form></section>
+<p class="note">Prototipo inicial: los mensajes de respuesta son simulados. Aún no incluye IA real, cuentas, almacenamiento seguro ni pagos Premium. No introduzcas datos personales o bancarios.</p></main><div class="bottom">DreamTalk · Un lugar para conversar 💜</div>
+<script>
+const home=document.querySelector('#home'),chat=document.querySelector('#chat'),messages=document.querySelector('#messages');
+document.querySelectorAll('.person').forEach(b=>b.onclick=()=>{document.querySelector('#who').textContent=b.dataset.name;home.style.display='none';chat.style.display='block'});
+document.querySelector('#back').onclick=()=>{chat.style.display='none';home.style.display='block'};
+function add(t,c){let d=document.createElement('div');d.className='msg '+c;d.textContent=t;messages.appendChild(d);messages.scrollTop=messages.scrollHeight}
+document.querySelector('#form').onsubmit=e=>{e.preventDefault();let i=document.querySelector('#entry'),v=i.value.trim();if(!v)return;add(v,'user');i.value='';setTimeout(()=>add('¡Gracias por contármelo! 💜 Esta es una respuesta de demostración. La conexión con IA se añadirá en una siguiente fase.','bot'),300)};
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
