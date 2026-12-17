@@ -1,0 +1,9 @@
+{
+  "name": "DreamTalk",
+  "short_name": "DreamTalk",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#100b1c",
+  "theme_color": "#100b1c",
+  "description": "Tu espacio de conversación"
+}
